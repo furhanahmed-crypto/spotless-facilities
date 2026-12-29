@@ -14,7 +14,7 @@ export function TeamStructure() {
           description="Company management leads five functions, each with a clear job."
         />
         <div>
-          <Reveal className="rounded-lg bg-brand-blue px-8 py-5 font-heading text-2xl text-white lg:mx-auto lg:w-fit">
+          <Reveal className="rounded-lg bg-brand-blue px-8 py-5 font-medium text-2xl text-white lg:mx-auto lg:w-fit">
             Company management
           </Reveal>
           <div aria-hidden className="mx-auto hidden h-10 w-px bg-input lg:block" />

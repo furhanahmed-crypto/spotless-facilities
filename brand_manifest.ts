@@ -43,8 +43,8 @@ export const BRAND = {
     border: "#dbe2ee",
   },
 
-  // Montserrat is the brochure's typeface. The owner asked for Marcellus headings
-  fonts: { heading: "Marcellus", body: "Montserrat" },
+  // The brochure uses Montserrat. The owner asked for Poppins on the whole site
+  fonts: { heading: "Poppins", body: "Poppins" },
 
   contact: {
     phones: [

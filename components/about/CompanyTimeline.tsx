@@ -23,7 +23,7 @@ export function CompanyTimeline() {
                 aria-hidden
                 className="absolute top-2 -left-1.5 size-3 rounded-full bg-primary md:-top-1.5 md:left-0"
               />
-              <p className="font-heading text-4xl text-primary lg:text-5xl">{step.year}</p>
+              <p className="font-medium text-4xl text-primary lg:text-5xl">{step.year}</p>
               <h3 className="mt-3 text-2xl">{step.title}</h3>
               <p className="mt-2 leading-relaxed text-muted-foreground">{step.text}</p>
             </Reveal>

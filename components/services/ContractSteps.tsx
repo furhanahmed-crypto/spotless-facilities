@@ -21,7 +21,7 @@ export function ContractSteps() {
               key={step.title}
               className="flex gap-5 border-t border-white/25 pt-6"
             >
-              <span className="w-8 shrink-0 font-heading text-5xl leading-none" aria-hidden>
+              <span className="w-8 shrink-0 font-medium text-5xl leading-none" aria-hidden>
                 {index + 1}
               </span>
               <div className="space-y-2">

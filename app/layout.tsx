@@ -1,20 +1,15 @@
 import type { Metadata } from "next";
-import { Marcellus, Montserrat } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { BRAND } from "@/brand_manifest";
 import { APPLayout } from "@/components/layout/APPLayout";
 import { OrganizationSchema } from "@/components/layout/OrganizationSchema";
 import { SITE_URL } from "@/constants/site";
 import "./globals.css";
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
-});
-
-const marcellus = Marcellus({
-  variable: "--font-marcellus",
-  subsets: ["latin"],
-  weight: "400", // the only weight it has
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -29,7 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-IN"
-      className={`${montserrat.variable} ${marcellus.variable} antialiased`}
+      className={`${poppins.variable} antialiased`}
     >
       <body className="flex min-h-dvh flex-col">
         <OrganizationSchema />

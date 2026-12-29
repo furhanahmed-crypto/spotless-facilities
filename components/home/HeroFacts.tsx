@@ -13,7 +13,7 @@ export function HeroFacts() {
       {KEY_FIGURES.map((figure) => (
         <div key={figure.label} className="flex flex-col-reverse justify-end gap-1">
           <dt className="text-sm text-white/85">{figure.label}</dt>
-          <dd className="font-heading text-2xl leading-none lg:text-3xl">{figure.value}</dd>
+          <dd className="font-medium text-2xl leading-none lg:text-3xl">{figure.value}</dd>
         </div>
       ))}
     </Reveal>

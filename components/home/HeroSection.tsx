@@ -28,7 +28,7 @@ export function HeroSection() {
           as="h1"
           isOnLoad
           order={1}
-          className="text-shadow-hero mt-6 text-4xl leading-[1.1] text-balance sm:text-6xl xl:text-7xl"
+          className="text-shadow-hero mt-6 text-[2rem] leading-[1.15] text-balance sm:text-6xl sm:leading-[1.1] xl:text-7xl"
         >
           One accountable partner for running your facilities
         </Reveal>

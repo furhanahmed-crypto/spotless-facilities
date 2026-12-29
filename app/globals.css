@@ -33,8 +33,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-montserrat);
-  --font-heading: var(--font-marcellus);
+  --font-sans: var(--font-poppins);
   --color-brand-blue: var(--brand-blue);
   --color-brand-navy: var(--brand-navy);
   --color-brand-green: var(--brand-green);
@@ -77,7 +76,7 @@
   h1,
   h2,
   h3 {
-    @apply font-heading font-normal;
+    @apply font-medium;
   }
 }
 

@@ -17,7 +17,7 @@ export function HowWeWork() {
             <Reveal as="li" order={index % 3} key={step.title} className="flex gap-5">
               <span
                 aria-hidden
-                className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary font-heading text-2xl text-white"
+                className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary font-medium text-2xl text-white"
               >
                 {index + 1}
               </span>

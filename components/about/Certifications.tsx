@@ -22,7 +22,7 @@ export function Certifications() {
               key={certificate.name}
               className="bg-card p-6 sm:last:col-span-2 lg:col-span-2 lg:p-8 lg:nth-[n+4]:col-span-3"
             >
-              <dt className="font-heading text-2xl">{certificate.name}</dt>
+              <dt className="font-medium text-2xl">{certificate.name}</dt>
               <dd className="mt-2 leading-relaxed text-muted-foreground">{certificate.detail}</dd>
             </div>
           ))}
