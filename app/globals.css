@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "lenis/dist/lenis.css";
+
+/* Colours mirror brand_manifest.ts. Change both together. */
+:root {
+  color-scheme: light;
+
+  --brand-blue: #013494;
+  --brand-navy: #011d54; /* derived from the blue */
+  --brand-green: #40ac1f; /* decoration only: too light for text on white */
+
+  --background: #ffffff;
+  --foreground: #0f1a33;
+  --card: #ffffff;
+  --card-foreground: #0f1a33;
+  --popover: #ffffff;
+  --popover-foreground: #0f1a33;
+  --primary: #013494;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f6fb;
+  --secondary-foreground: #0f1a33;
+  --muted: #f3f6fb;
+  --muted-foreground: #4c566b;
+  --accent: #e8eefa;
+  --accent-foreground: #013494;
+  --destructive: #c62828;
+  --border: #dbe2ee;
+  --input: #7f8aa3;
+  --ring: #013494;
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-montserrat);
+  --font-heading: var(--font-marcellus);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-green: var(--brand-green);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --text-shadow-hero: 0 1px 12px rgb(1 29 84 / 0.6);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-padding-top: 4.5rem; /* the sticky header */
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading font-normal;
+  }
+}
+
+/* Raised buttons: a softly shaded face, a light top edge and a coloured shadow.
+   --face is the button's colour. Hover lifts the button, pressing sinks it. */
+@layer components {
+  .raised {
+    background-image: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--face) 86%, white),
+      color-mix(in srgb, var(--face) 94%, black)
+    );
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.25),
+      0 1px 2px rgb(1 29 84 / 0.3),
+      0 6px 16px -4px rgb(1 29 84 / 0.35);
+  }
+  .raised:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+  }
+  .raised:active {
+    transform: translateY(1px);
+    filter: none;
+    box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.2);
+  }
+}
+
+/* The Reveal component: fade, sharpen and slide. Content stays visible without
+   JavaScript, in print and for visitors who ask for reduced motion. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal-shown {
+    animation: reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .reveal-hidden:not(:focus-within) {
+    opacity: 0;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(8px);
+  }
+}
