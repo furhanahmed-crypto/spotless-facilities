@@ -6,7 +6,7 @@ export function VisionMission() {
   return (
     <section className="relative isolate overflow-clip bg-brand-blue text-white">
       <SweepBackdrop className="text-white opacity-15" />
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-24">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-28">
         <Reveal>
           <h2 className="text-4xl lg:text-5xl">Our vision</h2>
           <p className="mt-5 text-lg leading-relaxed text-pretty lg:text-xl lg:leading-relaxed">

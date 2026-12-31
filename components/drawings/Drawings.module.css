@@ -1,0 +1,108 @@
+/* A room is a dim outline until its service is picked. Then the light goes on. */
+.room {
+  color: rgb(255 255 255 / 0.5);
+  cursor: pointer;
+  transition: color 0.4s;
+}
+.room .wall {
+  fill: rgb(255 255 255 / 0.04);
+  transition: fill 0.4s;
+}
+.room:hover .wall {
+  fill: rgb(255 255 255 / 0.12);
+}
+.lit,
+.lit:hover {
+  color: var(--brand-blue);
+}
+.lit .wall,
+.lit:hover .wall {
+  fill: var(--accent);
+}
+
+/* Things outside the walls have no light behind them, so they turn white instead. */
+.outdoor.lit {
+  color: white;
+}
+.accent {
+  color: inherit;
+  transition: color 0.4s;
+}
+.lit .accent,
+:global(.group):is(:hover, :focus-visible) .scene .accent {
+  color: var(--brand-green);
+}
+
+.lift {
+  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* A room on its own, on a pale wall: page headers and service cards. */
+.scene {
+  color: color-mix(in srgb, var(--brand-blue) 45%, var(--accent));
+  transition: color 0.4s;
+}
+.scene.lit,
+:global(.group):is(:hover, :focus-visible) .scene {
+  color: var(--brand-blue);
+}
+.scene .wall {
+  fill: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lift {
+    transition: none;
+  }
+}
+
+/* Only the lit room moves. On cards the room lights up on hover. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.lit, :global(.group):is(:hover, :focus-visible)) .swing,
+  :is(.lit, :global(.group):is(:hover, :focus-visible)) .sway,
+  :is(.lit, :global(.group):is(:hover, :focus-visible)) .spin {
+    transform-box: fill-box;
+  }
+  :is(.lit, :global(.group):is(:hover, :focus-visible)) .swing {
+    transform-origin: 0 0;
+    animation: swing 1.6s ease-in-out infinite alternate;
+  }
+  :is(.lit, :global(.group):is(:hover, :focus-visible)) .sway {
+    transform-origin: 50% 100%;
+    animation: sway 2.4s ease-in-out infinite alternate;
+  }
+  :is(.lit, :global(.group):is(:hover, :focus-visible)) .spin {
+    transform-origin: center;
+    animation: spin 2.4s linear infinite;
+  }
+  :is(.lit, :global(.group):is(:hover, :focus-visible)) .blink {
+    animation: blink 1.2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes swing {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes blink {
+  to {
+    opacity: 0.2;
+  }
+}

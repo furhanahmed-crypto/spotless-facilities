@@ -23,10 +23,10 @@ export function RelatedServices({ slug }: { slug: string }) {
   );
 
   return (
-    <section className="bg-muted">
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
+    <section>
+      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-28">
         <SectionHeading title="Related services" />
-        <ul className="grid gap-4 lg:grid-cols-3 lg:gap-6">
+        <ul className="grid gap-5 lg:grid-cols-3 lg:gap-6">
           {relatedServices.map((service, index) => (
             <Reveal as="li" order={index % 3} key={service.slug}>
               <ServiceCard service={service} />

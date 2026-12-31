@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import { SkylineBackdrop } from "@/components/backdrops/SkylineBackdrop";
 import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/shared/ButtonLink";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFoundPage() {
   return (

@@ -1,30 +1,35 @@
 import { Check } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
+import { PaperSheet } from "@/components/shared/PaperSheet";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import type { Service } from "@/constants/services";
+import type { ServiceDetail } from "@/constants/service-details";
 
-export function ServiceIncludes({ service }: { service: Service }) {
+// The scope as a sheet of paper, like the ones in "How we work".
+export function ServiceIncludes({ detail }: { detail: ServiceDetail }) {
   return (
-    <section>
-      <div className="mx-auto grid max-w-7xl px-6 py-16 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-24">
+    <section className="overflow-clip bg-muted">
+      <div className="mx-auto grid max-w-7xl px-6 py-16 lg:grid-cols-[1fr_1.4fr] lg:gap-20 lg:px-8 lg:py-28">
         <SectionHeading
           title="What is included"
-          description="Scope and pricing fit your site, not a template. We visit first, then agree the scope and service standards with you before work starts."
+          description="Scope and pricing fit your site, not a template. We visit first, then agree the work and the standard with you."
         />
-        {/* With an odd number of items, the last one fills its row */}
-        <ul className="grid gap-4 self-start sm:grid-cols-2">
-          {service.includes.map((item, index) => (
-            <Reveal
-              as="li"
-              order={index % 2}
-              key={item}
-              className="flex items-center gap-4 rounded-lg bg-muted p-5 text-lg font-medium sm:last:odd:col-span-2 lg:py-7"
-            >
-              <Check className="size-6 shrink-0 text-primary" aria-hidden />
-              {item}
-            </Reveal>
-          ))}
-        </ul>
+        <Reveal>
+          <PaperSheet className="p-6 sm:p-10">
+            <ul>
+              {detail.includes.map((item) => (
+                <li key={item.title} className="flex gap-4 border-b py-6 first:pt-0 last:border-b-0 last:pb-0 sm:gap-5">
+                  <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded border border-input">
+                    <Check className="size-5 text-brand-green" strokeWidth={3} aria-hidden />
+                  </span>
+                  <div>
+                    <h3 className="text-xl sm:text-2xl">{item.title}</h3>
+                    <p className="mt-1.5 leading-relaxed text-muted-foreground">{item.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </PaperSheet>
+        </Reveal>
       </div>
     </section>
   );

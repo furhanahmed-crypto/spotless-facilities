@@ -1,12 +1,12 @@
 // Company facts from the brochure and the owner's answers in docs/PROJECT.md.
 // ISO is left out on the owner's instruction.
 
-export const KEY_FIGURES = [
-  { value: "100+", label: "Clients" },
-  { value: "2000+", label: "Employees" },
-  { value: "20M+", label: "Square feet serviced daily" },
-  { value: "95%", label: "Client retention" },
-];
+export const KEY_FIGURES = {
+  clients: "100+",
+  employees: "2000+",
+  squareFeetDaily: "20 million+",
+  retention: "95%",
+};
 
 export const WORK_STEPS = [
   { title: "Site survey", text: "We visit your site and learn what your business needs." },

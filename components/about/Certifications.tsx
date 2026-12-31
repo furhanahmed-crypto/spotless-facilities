@@ -1,4 +1,3 @@
-import { FloorPlanBackdrop } from "@/components/backdrops/FloorPlanBackdrop";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { CERTIFICATIONS } from "@/constants/company";
@@ -6,8 +5,7 @@ import { CERTIFICATIONS } from "@/constants/company";
 export function Certifications() {
   return (
     <section className="relative isolate overflow-clip bg-muted">
-      <FloorPlanBackdrop />
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-28">
         <SectionHeading
           title="Licences and registrations"
           description="What covers our security work, contract teams, employees and workplace."

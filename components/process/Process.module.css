@@ -1,0 +1,32 @@
+@media (prefers-reduced-motion: no-preference) {
+  .sheet {
+    animation: lay-down 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .mark {
+    stroke-dasharray: 1;
+    animation: write 0.45s ease-out backwards;
+    animation-delay: calc(0.35s + var(--row) * 0.16s);
+  }
+  .bar {
+    transform-origin: left;
+    animation: grow 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(0.3s + var(--row) * 0.12s);
+  }
+}
+
+@keyframes lay-down {
+  from {
+    opacity: 0;
+    transform: translate(40px, -24px) rotate(5deg);
+  }
+}
+@keyframes write {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}

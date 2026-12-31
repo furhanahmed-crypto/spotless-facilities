@@ -2,27 +2,44 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NAV_LINKS } from "@/constants/navigation";
+import { navLinkClass } from "@/components/layout/navLinkClass";
+import { ServicesMenu } from "@/components/layout/ServicesMenu";
+import {
+  NavigationMenu,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+} from "@/components/ui/navigation-menu";
+import { NAV_LINKS, isNavActive } from "@/constants/navigation";
 
-// Desktop links. The section you are in keeps a soft blue pill.
+// Desktop links. Services opens a hover menu of every service page.
 export function HeaderNav() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
-      {NAV_LINKS.map((link) => {
-        const isActive = pathname.startsWith(link.href);
-        return (
-          <Link
-            key={link.href}
-            href={link.href}
-            aria-current={isActive ? "page" : undefined}
-            className={`rounded-full px-5 py-2.5 font-medium transition-colors ${isActive ? "bg-accent text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}
-          >
-            {link.label}
-          </Link>
-        );
-      })}
-    </nav>
+    <NavigationMenu aria-label="Main" className="hidden md:flex" align="end">
+      <NavigationMenuList className="gap-1">
+        {NAV_LINKS.map((link) => {
+          const isActive = isNavActive(pathname, link.href);
+
+          if (link.href === "/services") {
+            return <ServicesMenu key={link.href} isActive={isActive} />;
+          }
+
+          return (
+            <NavigationMenuItem key={link.href}>
+              <NavigationMenuLink
+                href={link.href}
+                render={<Link href={link.href} />}
+                active={isActive}
+                className={navLinkClass(isActive)}
+              >
+                {link.label}
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+          );
+        })}
+      </NavigationMenuList>
+    </NavigationMenu>
   );
 }

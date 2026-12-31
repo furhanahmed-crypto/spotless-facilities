@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ContactDetails } from "@/components/contact/ContactDetails";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
 import { Reveal } from "@/components/motion/Reveal";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { SERVICES } from "@/constants/services";
+import { pageMetadata } from "@/constants/site";
 
-export const metadata: Metadata = {
-  title: "Contact us",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact us in Hyderabad",
   description:
-    "Call or email Spotless Facilities in Hyderabad about housekeeping, security, maintenance and other facility services for your site.",
-  alternates: { canonical: "/contact" },
-};
+    "Call or email Spotless Facilities about housekeeping, security, maintenance and other facility services for sites in Telangana and Andhra Pradesh.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
@@ -28,6 +31,21 @@ export default function ContactPage() {
           />
           <Reveal>
             <EnquiryForm />
+          </Reveal>
+          <Reveal className="mt-10">
+            <h2 className="text-2xl">Or start from a service</h2>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {SERVICES.map((service) => (
+                <li key={service.slug}>
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="inline-flex min-h-11 items-center rounded-lg border px-4 font-medium text-primary hover:border-primary"
+                  >
+                    {service.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </section>
       </div>

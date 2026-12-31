@@ -16,8 +16,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: BRAND.name, template: `%s | ${BRAND.name}` },
   description: BRAND.description,
-  openGraph: { type: "website", siteName: BRAND.name, locale: "en_IN" },
-  twitter: { card: "summary_large_image" },
+  openGraph: {
+    type: "website",
+    siteName: BRAND.name,
+    locale: "en_IN",
+    title: BRAND.name,
+    description: BRAND.description,
+  },
+  twitter: { card: "summary_large_image", title: BRAND.name, description: BRAND.description },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

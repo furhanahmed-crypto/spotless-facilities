@@ -7,13 +7,14 @@ import { TeamStructure } from "@/components/about/TeamStructure";
 import { VisionMission } from "@/components/about/VisionMission";
 import { ContactBand } from "@/components/shared/ContactBand";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { pageMetadata } from "@/constants/site";
 
-export const metadata: Metadata = {
-  title: "About us",
+export const metadata: Metadata = pageMetadata({
+  title: "About our facility management company",
   description:
-    "Meet Spotless Facilities, an integrated facility management company in Hyderabad since 2010: our story, vision, teams and licences.",
-  alternates: { canonical: "/about" },
-};
+    "Spotless Facilities is an integrated facility management company in Hyderabad since 2010. Read our story, teams, licences and the sectors we serve.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

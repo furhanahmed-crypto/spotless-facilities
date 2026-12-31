@@ -1,4 +1,3 @@
-import { PipeworkBackdrop } from "@/components/backdrops/PipeworkBackdrop";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { TEAMS } from "@/constants/company";
@@ -7,8 +6,7 @@ import { TEAMS } from "@/constants/company";
 export function TeamStructure() {
   return (
     <section className="relative isolate overflow-clip bg-muted">
-      <PipeworkBackdrop />
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-28">
         <SectionHeading
           title="Five teams behind every site"
           description="Company management leads five functions, each with a clear job."

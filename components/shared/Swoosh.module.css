@@ -1,0 +1,34 @@
+/* The film's curved edge comes from the "O" in the logo, with its green swoosh
+   showing behind it. Phones curve the bottom edge, large screens the left one. */
+.film,
+.swoosh {
+  border-radius: 0 0 50% 50% / 0 0 3rem 3rem;
+}
+
+.swoosh {
+  transform: translateY(6px) rotate(-1deg);
+}
+
+@media (min-width: 64rem) {
+  .film,
+  .swoosh {
+    border-radius: 38% 0 0 38% / 50% 0 0 50%;
+  }
+
+  .swoosh {
+    transform: translateX(-26px) rotate(-3deg);
+    transform-origin: 30% 0;
+  }
+}
+
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .swoosh {
+    animation: swoosh-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
+@keyframes swoosh-in {
+  from {
+    transform: translateX(24px) rotate(4deg);
+  }
+}

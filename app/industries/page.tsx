@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { IndustryPanel } from "@/components/industries/IndustryPanel";
-import { IndustryPhotoRow } from "@/components/industries/IndustryPhotoRow";
+import { IndustryJump } from "@/components/industries/IndustryJump";
+import { IndustryRow } from "@/components/industries/IndustryRow";
 import { ContactBand } from "@/components/shared/ContactBand";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { SkylineBackdrop } from "@/components/backdrops/SkylineBackdrop";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { INDUSTRIES } from "@/constants/industries";
+import { pageMetadata } from "@/constants/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Industries we serve",
   description:
-    "Facility management for corporate, healthcare, education, industrial, residential, transport, government and banking sites.",
-  alternates: { canonical: "/industries" },
-};
+    "Facility management for corporate, healthcare, education, industrial, residential, transport, government and banking sites in Telangana and Andhra Pradesh.",
+  path: "/industries",
+});
 
 export default function IndustriesPage() {
   const industriesWithPhoto = INDUSTRIES.filter((industry) => industry.photo);
@@ -27,24 +27,28 @@ export default function IndustriesPage() {
         photoAlt="Office tower seen from street level"
       />
 
+      <IndustryJump />
+
       <section>
-        <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
-          <SectionHeading title="Offices, hospitals, schools and factories" />
+        <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-28">
+          <SectionHeading
+            title="Offices, hospitals, schools and factories"
+            description="Each sector lists the services most often planned with it. Open a service for the full scope."
+          />
           <ul className="space-y-14 lg:space-y-20">
             {industriesWithPhoto.map((industry) => (
-              <IndustryPhotoRow key={industry.slug} industry={industry} />
+              <IndustryRow key={industry.slug} industry={industry} />
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="relative isolate overflow-clip bg-muted">
-        <SkylineBackdrop />
-        <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
+      <section className="bg-muted">
+        <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-28">
           <SectionHeading title="Homes, transport, public buildings and banks" />
-          <ul className="grid gap-4 lg:grid-cols-2 lg:gap-6">
+          <ul className="space-y-14 lg:space-y-20">
             {otherIndustries.map((industry) => (
-              <IndustryPanel key={industry.slug} industry={industry} />
+              <IndustryRow key={industry.slug} industry={industry} />
             ))}
           </ul>
         </div>

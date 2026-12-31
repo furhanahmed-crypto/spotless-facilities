@@ -74,7 +74,7 @@ export function EnquiryForm() {
       encType="text/plain"
       noValidate
       onSubmit={handleSubmit}
-      className="rounded-lg border bg-card p-6 sm:p-8"
+      className="rounded-lg rounded-tr-[3.5rem] border bg-card p-6 shadow-[0_24px_48px_-28px] shadow-brand-navy/40 sm:p-9"
     >
       <EnquiryFields errors={errors} />
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">

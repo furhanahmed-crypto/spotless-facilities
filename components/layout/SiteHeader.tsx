@@ -15,7 +15,7 @@ export function SiteHeader() {
         <HeaderNav />
         {/* On mobile this link lives in the menu */}
         <div className="hidden md:block">
-          <ButtonLink href="/contact" variant="blue" className="group h-11 pr-4 pl-6">
+          <ButtonLink href="/contact" variant="blue" className="group h-11 pr-4 pl-6 whitespace-nowrap">
             Contact us
             <ArrowRight
               className="size-4 transition-transform group-hover:translate-x-0.5"

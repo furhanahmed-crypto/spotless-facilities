@@ -1,31 +1,33 @@
+import { GrowingTower } from "@/components/about/GrowingTower";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { TIMELINE } from "@/constants/company";
 
-// The line runs down the left on mobile and along the top of each row on desktop.
+// Each step is a taller building, so the company's years read as a skyline.
 export function CompanyTimeline() {
   return (
     <section>
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-28">
         <SectionHeading
           title="How we have grown"
           description="The main steps since the company began."
         />
-        <ol className="md:grid md:grid-cols-3 md:gap-y-12">
+        <ol className="grid gap-y-8 lg:grid-cols-6 lg:gap-y-0">
           {TIMELINE.map((step, index) => (
             <Reveal
               as="li"
-              order={index % 3}
+              order={index}
               key={step.year}
-              className="relative border-l pb-8 pl-8 last:pb-0 md:border-t md:border-l-0 md:pt-8 md:pr-8 md:pb-0 md:pl-0"
+              className="grid grid-cols-[5rem_1fr] items-end gap-x-5 border-b pb-8 last:border-b-0 lg:flex lg:flex-col lg:items-stretch lg:justify-end lg:border-b-0 lg:pb-0"
             >
-              <span
-                aria-hidden
-                className="absolute top-2 -left-1.5 size-3 rounded-full bg-primary md:-top-1.5 md:left-0"
-              />
-              <p className="font-medium text-4xl text-primary lg:text-5xl">{step.year}</p>
-              <h3 className="mt-3 text-2xl">{step.title}</h3>
-              <p className="mt-2 leading-relaxed text-muted-foreground">{step.text}</p>
+              <div className="self-end lg:border-b-2 lg:border-primary lg:px-3">
+                <GrowingTower floors={index + 2} isLatest={index === TIMELINE.length - 1} />
+              </div>
+              <div className="lg:min-h-56 lg:pt-5 lg:pr-5">
+                <p className="text-3xl font-medium text-primary">{step.year}</p>
+                <h3 className="mt-1 text-xl leading-snug">{step.title}</h3>
+                <p className="mt-1.5 leading-relaxed text-muted-foreground">{step.text}</p>
+              </div>
             </Reveal>
           ))}
         </ol>
